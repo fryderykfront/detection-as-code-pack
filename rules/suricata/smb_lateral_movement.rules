@@ -1,0 +1,2 @@
+# Custom Suricata Rules - SMB Lateral Movement (MITRE T1021.002)
+alert tcp $HOME_NET any -> $HOME_NET 445 (msg:"DAC-PACK Potential PsExec SMB Lateral Movement via ADMIN$"; flow:established,to_server; content:"ADMIN$"; nocase; content:"PSEXESVC"; nocase; classtype:attempted-admin; metadata:mitre_tactic lateral_movement, mitre_technique T1021.002, author Fryderyk; sid:9000003; rev:1;)

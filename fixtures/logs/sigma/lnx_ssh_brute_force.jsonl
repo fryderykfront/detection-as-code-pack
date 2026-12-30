@@ -1,0 +1,4 @@
+{"name": "tp_ssh_failed_root_ext", "expected_match": true, "event": {"SourceIp": "203.0.113.88", "Message": "Failed password for root from 203.0.113.88 port 51234 ssh2"}}
+{"name": "tp_ssh_invalid_user_ext", "expected_match": true, "event": {"SourceIp": "198.51.100.77", "Message": "Failed password for invalid user admin from 198.51.100.77 port 44122 ssh2"}}
+{"name": "fp_bastion_mistyped_password", "expected_match": false, "event": {"SourceIp": "10.0.0.5", "Message": "Failed password for root from 10.0.0.5 port 39812 ssh2"}}
+{"name": "fp_ssh_accepted_pubkey", "expected_match": false, "event": {"SourceIp": "10.0.1.24", "Message": "Accepted publickey for deploy from 10.0.1.24 port 55210 ssh2"}}

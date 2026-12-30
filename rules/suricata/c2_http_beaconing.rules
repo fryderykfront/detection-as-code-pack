@@ -1,0 +1,2 @@
+# Custom Suricata Rules - HTTP C2 Beaconing (MITRE T1071.001)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"DAC-PACK Suspicious HTTP C2 Beacon URI and Agent"; flow:established,to_server; http.uri; content:"/api/v1/checkin"; http.user_agent; content:"Mozilla/4.0 (compatible; MSIE 6.0"; classtype:trojan-activity; metadata:mitre_tactic command_and_control, mitre_technique T1071.001, author Fryderyk; sid:9000002; rev:1;)

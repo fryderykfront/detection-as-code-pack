@@ -1,0 +1,2 @@
+# Custom Suricata Rules - DNS Tunneling Detection (MITRE T1071.004)
+alert dns $HOME_NET any -> any 53 (msg:"DAC-PACK Potential DNS Tunneling Long Encoded Subdomain"; dns.query; pcre:"/^[a-zA-Z0-9_-]{32,}\.[a-zA-Z0-9_-]+\.[a-zA-Z]{2,}$/"; classtype:trojan-activity; metadata:mitre_tactic command_and_control, mitre_technique T1071.004, author Fryderyk; sid:9000001; rev:1;)

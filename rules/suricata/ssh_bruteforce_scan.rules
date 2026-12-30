@@ -1,0 +1,2 @@
+# Custom Suricata Rules - SSH Brute-Force Connection Burst (MITRE T1110.001)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"DAC-PACK Potential SSH Brute-Force Connection Burst"; flow:to_server; content:"SSH-2.0-"; threshold:type threshold, track by_src, count 5, seconds 60; classtype:attempted-recon; metadata:mitre_tactic credential_access, mitre_technique T1110.001, author Fryderyk; sid:9000004; rev:1;)

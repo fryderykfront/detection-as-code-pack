@@ -1,0 +1,3 @@
+{"name": "tp_http_c2_beacon_checkin", "expected_match": true, "event": {"proto": "http", "dst_port": 80, "http.uri": "/api/v1/checkin?id=host01", "http.user_agent": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"}}
+{"name": "fp_http_modern_browser_api", "expected_match": false, "event": {"proto": "http", "dst_port": 80, "http.uri": "/api/v1/checkin", "http.user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}}
+{"name": "fp_http_unrelated_uri", "expected_match": false, "event": {"proto": "http", "dst_port": 80, "http.uri": "/index.html", "http.user_agent": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"}}

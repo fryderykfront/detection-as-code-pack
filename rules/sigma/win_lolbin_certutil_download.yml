@@ -1,0 +1,37 @@
+title: Certutil Remote File Download (LOLBin)
+id: 6d4a9b10-3e58-4c1c-9c71-2a8f6e100001
+status: test
+description: Detects certutil.exe being abused to download remote payloads using -urlcache or -split flags.
+author: Fryderyk
+date: 2027-03-04
+references:
+    - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+    - https://attack.mitre.org/techniques/T1105/
+tags:
+    - attack.command_and_control
+    - attack.t1105
+    - attack.defense_evasion
+    - attack.t1140
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\certutil.exe'
+    selection_cli:
+        CommandLine|contains|all:
+            - '-urlcache'
+            - 'http'
+    selection_cli_split:
+        CommandLine|contains|all:
+            - '-split'
+            - '-f'
+            - 'http'
+    filter_legit_crl:
+        CommandLine|contains:
+            - 'crl.microsoft.com'
+            - 'ctldl.windowsupdate.com'
+    condition: selection_img and (selection_cli or selection_cli_split) and not filter_legit_crl
+falsepositives:
+    - Legitimate certificate revocation list (CRL) downloads by administrators
+level: high

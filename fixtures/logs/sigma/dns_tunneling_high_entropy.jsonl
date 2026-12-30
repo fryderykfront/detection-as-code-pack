@@ -1,0 +1,5 @@
+{"name": "tp_dnscat2_hex_txt", "expected_match": true, "event": {"QueryName": "4a7f9c2e81b04d3e9a2c1f8b7d6e5a4c9f01.c2tunnel.test", "QueryType": "TXT"}}
+{"name": "tp_iodine_base32_a", "expected_match": true, "event": {"QueryName": "mfzwizlsnz2wy3dmnfxgg33nme5dqobwgm4tqnju.exfil-lab.org", "QueryType": "A"}}
+{"name": "fp_aws_cloudfront_cdn", "expected_match": false, "event": {"QueryName": "d111111abcdef81234567890abcdef1234567890.cloudfront.net", "QueryType": "A"}}
+{"name": "fp_normal_corporate_dns", "expected_match": false, "event": {"QueryName": "api.github.com", "QueryType": "A"}}
+{"name": "fp_google_dkim_record", "expected_match": false, "event": {"QueryName": "selector20270301000000000000000000000000._domainkey.google.com", "QueryType": "TXT"}}

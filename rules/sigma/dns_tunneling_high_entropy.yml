@@ -1,0 +1,37 @@
+title: Potential DNS Tunneling via Long Encoded Subdomain Query
+id: 6d4a9b10-3e58-4c1c-9c71-2a8f6e100006
+status: test
+description: Detects DNS queries with unusually long hexadecimal or base32-encoded subdomain labels typical of DNS tunneling tools (iodine, dnscat2).
+author: Fryderyk
+date: 2027-03-10
+references:
+    - https://attack.mitre.org/techniques/T1071/004/
+    - https://attack.mitre.org/techniques/T1048/003/
+tags:
+    - attack.command_and_control
+    - attack.t1071.004
+    - attack.exfiltration
+    - attack.t1048.003
+logsource:
+    category: dns_query
+    product: network
+detection:
+    selection_pattern:
+        QueryName|re: '^[a-zA-Z0-9_-]{32,}\.[a-zA-Z0-9_-]+\.[a-zA-Z]{2,}$'
+    selection_qtype:
+        QueryType:
+            - 'TXT'
+            - 'NULL'
+            - 'CNAME'
+            - 'A'
+    filter_benign_infra:
+        QueryName|endswith:
+            - '.in-addr.arpa'
+            - '.ip6.arpa'
+            - '.amazonaws.com'
+            - '.cloudfront.net'
+            - '._domainkey.google.com'
+    condition: selection_pattern and selection_qtype and not filter_benign_infra
+falsepositives:
+    - DKIM/SPF records, CDN edge hostnames, or anti-spam DNSBL lookups
+level: high

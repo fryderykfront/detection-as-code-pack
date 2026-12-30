@@ -1,0 +1,39 @@
+title: Suspicious Encoded PowerShell Execution
+id: 6d4a9b10-3e58-4c1c-9c71-2a8f6e100002
+status: test
+description: Detects PowerShell execution with encoded commands and hidden window or bypass flags commonly used in initial access and post-exploitation.
+author: Fryderyk
+date: 2027-03-05
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense_evasion
+    - attack.t1027
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_enc:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -encodedcommand '
+            - ' -e '
+    selection_suspicious_flags:
+        CommandLine|contains:
+            - '-w hidden'
+            - '-windowstyle hidden'
+            - '-nop'
+            - '-ep bypass'
+            - 'executionpolicy bypass'
+    filter_sccm:
+        ParentImage|endswith: '\CcmExec.exe'
+    condition: selection_img and selection_enc and selection_suspicious_flags and not filter_sccm
+falsepositives:
+    - Legacy enterprise management scripts (SCCM/Intune) using encoded commands
+level: high

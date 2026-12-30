@@ -1,0 +1,26 @@
+title: Linux SSH Brute-Force Authentication Failures
+id: 6d4a9b10-3e58-4c1c-9c71-2a8f6e100005
+status: test
+description: Detects repeated SSH authentication failures targeting root or invalid users indicative of automated brute-force or password spraying.
+author: Fryderyk
+date: 2027-03-09
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection_failed:
+        Message|contains:
+            - 'Failed password for invalid user'
+            - 'Failed password for root'
+            - 'Invalid user'
+    filter_internal_bastion:
+        SourceIp|startswith: '10.0.0.5'
+    condition: selection_failed and not filter_internal_bastion
+falsepositives:
+    - Misconfigured automation scripts or expired SSH keys from jump hosts
+level: medium

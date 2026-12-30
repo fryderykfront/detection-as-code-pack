@@ -1,0 +1,31 @@
+title: PsExec Remote Service Creation for Lateral Movement
+id: 6d4a9b10-3e58-4c1c-9c71-2a8f6e100004
+status: test
+description: Detects creation of PsExec-style remote services (PSEXESVC) or admin share service binaries commonly used for lateral movement.
+author: Fryderyk
+date: 2027-03-08
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+    - https://attack.mitre.org/techniques/T1569/002/
+tags:
+    - attack.lateral_movement
+    - attack.t1021.002
+    - attack.execution
+    - attack.t1569.002
+logsource:
+    category: service_creation
+    product: windows
+detection:
+    selection_service:
+        ServiceName|contains:
+            - 'PSEXESVC'
+            - 'PAExec'
+            - 'RemComSvc'
+    selection_path:
+        ImagePath|contains:
+            - 'ADMIN$\'
+            - 'PSEXESVC.exe'
+    condition: selection_service or selection_path
+falsepositives:
+    - Authorized IT administrators using Sysinternals PsExec for remote troubleshooting
+level: high

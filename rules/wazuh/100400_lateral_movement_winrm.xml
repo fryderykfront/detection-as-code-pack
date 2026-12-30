@@ -1,0 +1,12 @@
+<group name="local,sysmon,windows,lateral_movement,">
+  <rule id="100400" level="10">
+    <decoded_as>sysmon</decoded_as>
+    <field name="win.eventdata.parentImage">wsmprovhost\.exe$</field>
+    <field name="win.eventdata.image">(cmd\.exe|powershell\.exe|pwsh\.exe|whoami\.exe|net\.exe)$</field>
+    <description>Custom: Suspicious shell or recon command spawned by WinRM host (wsmprovhost.exe).</description>
+    <mitre>
+      <id>T1021.006</id>
+    </mitre>
+    <group>attack,lateral_movement,</group>
+  </rule>
+</group>

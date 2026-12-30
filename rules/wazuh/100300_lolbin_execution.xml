@@ -1,0 +1,13 @@
+<group name="local,sysmon,windows,lolbins,">
+  <rule id="100300" level="11">
+    <decoded_as>sysmon</decoded_as>
+    <field name="win.eventdata.image">(mshta\.exe|regsvr32\.exe|rundll32\.exe)$</field>
+    <regex>(http://|https://|javascript:|vbscript:|scrobj\.dll)</regex>
+    <description>Custom: Windows LOLBin proxy execution with remote script or URL payload.</description>
+    <mitre>
+      <id>T1218.005</id>
+      <id>T1218.010</id>
+    </mitre>
+    <group>attack,defense_evasion,lolbins,</group>
+  </rule>
+</group>

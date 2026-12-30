@@ -1,0 +1,3 @@
+{"name": "tp_smb_psexec_admin_share", "expected_match": true, "event": {"proto": "tcp", "dst_port": 445, "payload": "\\\\10.0.0.20\\ADMIN$\\PSEXESVC.exe"}}
+{"name": "fp_smb_normal_fileshare", "expected_match": false, "event": {"proto": "tcp", "dst_port": 445, "payload": "\\\\10.0.0.20\\SharedDocs\\Q1_Report.xlsx"}}
+{"name": "fp_wrong_port_443", "expected_match": false, "event": {"proto": "tcp", "dst_port": 443, "payload": "ADMIN$ PSEXESVC"}}

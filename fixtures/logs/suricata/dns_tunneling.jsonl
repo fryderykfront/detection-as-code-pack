@@ -1,0 +1,4 @@
+{"name": "tp_dns_tunnel_hex_label", "expected_match": true, "event": {"proto": "dns", "dst_port": 53, "dns.query": "a9f8c7d6e5b4a39281706f5e4d3c2b1a9988.tun-c2.test"}}
+{"name": "tp_dns_tunnel_base32_label", "expected_match": true, "event": {"proto": "dns", "dst_port": 53, "dns.query": "jbswy3dpehpk3pxpjbswy3dpehpk3pxpjbsw.exfil.net"}}
+{"name": "fp_dns_normal_query", "expected_match": false, "event": {"proto": "dns", "dst_port": 53, "dns.query": "www.wikipedia.org"}}
+{"name": "fp_dns_short_subdomain", "expected_match": false, "event": {"proto": "dns", "dst_port": 53, "dns.query": "mail-01.corp.example.com"}}

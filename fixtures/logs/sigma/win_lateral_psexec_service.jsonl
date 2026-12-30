@@ -1,0 +1,4 @@
+{"name": "tp_psexesvc_service", "expected_match": true, "event": {"ServiceName": "PSEXESVC", "ImagePath": "%SystemRoot%\\PSEXESVC.exe"}}
+{"name": "tp_admin_share_binary", "expected_match": true, "event": {"ServiceName": "SvcUpdate99", "ImagePath": "\\\\10.10.20.15\\ADMIN$\\svc_loader.exe"}}
+{"name": "fp_windows_update_service", "expected_match": false, "event": {"ServiceName": "wuauserv", "ImagePath": "C:\\Windows\\system32\\svchost.exe -k netsvcs"}}
+{"name": "fp_wazuh_agent_service", "expected_match": false, "event": {"ServiceName": "WazuhSvc", "ImagePath": "C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe"}}
